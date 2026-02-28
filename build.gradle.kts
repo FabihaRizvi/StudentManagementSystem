@@ -21,6 +21,10 @@ application {
     mainClass.set("com.fabiha.sms.main.StudentManagementSystem")
 }
 
+tasks.named<JavaExec>("run") {
+    standardInput = System.`in`
+}
+
 tasks.test {
     useJUnitPlatform()
 }

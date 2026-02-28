@@ -1,0 +1,826 @@
+2026-02-11 12:59:32.469915+05:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Syntax error in SQL statement "CREATE TABLE IF NOT EXISTS students (\000a    id INT PRIMARY KEY,\000a    roll_no INT,\000a    full_name VARCHAR(100)\000a    [*]email VARCHAR(100)\000a    contact VARCHAR(100)\000a    department VARCHAR(50)\000a    semester INT\000a    academic_year INT\000a    status VARCHAR(20)\000a);\000a"; expected "ARRAY, INVISIBLE, VISIBLE, NOT NULL, DEFAULT, GENERATED, ON UPDATE, NOT NULL, DEFAULT ON NULL, SEQUENCE, SELECTIVITY, COMMENT, CONSTRAINT, COMMENT, PRIMARY KEY, UNIQUE, NOT NULL, CHECK, REFERENCES, ,, )"; SQL statement:
+CREATE TABLE IF NOT EXISTS students (
+    id INT PRIMARY KEY,
+    roll_no INT,
+    full_name VARCHAR(100)
+    email VARCHAR(100)
+    contact VARCHAR(100)
+    department VARCHAR(50)
+    semester INT
+    academic_year INT
+    status VARCHAR(20)
+);
+ [42001-224]
+2026-02-11 15:21:05.045763+05:00 database: wrong user or password; user: "A"
+org.h2.message.DbException: Wrong user name or password [28000-224]
+	at org.h2.message.DbException.get(DbException.java:223)
+	at org.h2.message.DbException.get(DbException.java:199)
+	at org.h2.message.DbException.get(DbException.java:188)
+	at org.h2.engine.Engine.openSession(Engine.java:154)
+	at org.h2.engine.Engine.openSession(Engine.java:222)
+	at org.h2.engine.Engine.createSession(Engine.java:201)
+	at org.h2.engine.SessionRemote.connectEmbeddedOrServer(SessionRemote.java:343)
+	at org.h2.jdbc.JdbcConnection.<init>(JdbcConnection.java:125)
+	at org.h2.Driver.connect(Driver.java:59)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:613)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:199)
+	at com.fabiha.sms.config.DatabaseConnection.getConnection(DatabaseConnection.java:13)
+	at com.fabiha.sms.config.DatabaseInitializer.initialize(DatabaseInitializer.java:8)
+	at com.fabiha.sms.main.StudentManagementSystem.main(MainApp.java:27)
+Caused by: org.h2.jdbc.JdbcSQLInvalidAuthorizationSpecException: Wrong user name or password [28000-224]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:522)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	... 14 more
+2026-02-16 12:52:08.318375+05:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Column "FILL_NAME" not found; SQL statement:
+UPDATE students SET roll_no=?, fill_name=?, email=?, contact=?, address=?, dob=?, department=?, semester=?, acedemic_year=?, admission_date=?, status=? WHERE id=? [42122-224]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:514)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	at org.h2.message.DbException.get(DbException.java:223)
+	at org.h2.message.DbException.get(DbException.java:199)
+	at org.h2.table.Table.getColumn(Table.java:759)
+	at org.h2.command.Parser.readTableColumn(Parser.java:984)
+	at org.h2.command.Parser.readUpdateSetClause(Parser.java:1071)
+	at org.h2.command.Parser.parseUpdate(Parser.java:1024)
+	at org.h2.command.Parser.parsePrepared(Parser.java:765)
+	at org.h2.command.Parser.parse(Parser.java:592)
+	at org.h2.command.Parser.parse(Parser.java:564)
+	at org.h2.command.Parser.prepareCommand(Parser.java:483)
+	at org.h2.engine.SessionLocal.prepareLocal(SessionLocal.java:639)
+	at org.h2.engine.SessionLocal.prepareCommand(SessionLocal.java:559)
+	at org.h2.jdbc.JdbcConnection.prepareCommand(JdbcConnection.java:1166)
+	at org.h2.jdbc.JdbcPreparedStatement.<init>(JdbcPreparedStatement.java:93)
+	at org.h2.jdbc.JdbcConnection.prepareStatement(JdbcConnection.java:316)
+	at com.fabiha.sms.repository.db.StudentRepositoryH2Impl.update(StudentRepositoryH2Impl.java:89)
+	at com.fabiha.sms.main.StudentManagementSystem.main(MainApp.java:88)
+2026-02-16 12:52:08.374163+05:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLNonTransientException: Method is only allowed for a query. Use execute or executeUpdate instead of executeQuery; SQL statement:
+DELETE FROM students WHERE id = ? [90002-224]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:566)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	at org.h2.message.DbException.get(DbException.java:223)
+	at org.h2.message.DbException.get(DbException.java:199)
+	at org.h2.message.DbException.get(DbException.java:188)
+	at org.h2.command.Prepared.query(Prepared.java:256)
+	at org.h2.command.CommandContainer.query(CommandContainer.java:252)
+	at org.h2.command.Command.executeQuery(Command.java:192)
+	at org.h2.jdbc.JdbcPreparedStatement.executeQuery(JdbcPreparedStatement.java:131)
+	at com.fabiha.sms.repository.db.StudentRepositoryH2Impl.deletedById(StudentRepositoryH2Impl.java:78)
+	at com.fabiha.sms.main.StudentManagementSystem.main(MainApp.java:93)
+2026-02-16 12:53:17.919032+05:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Column "ACEDEMIC_YEAR" not found; SQL statement:
+UPDATE students SET roll_no=?, full_name=?, email=?, contact=?, address=?, dob=?, department=?, semester=?, acedemic_year=?, admission_date=?, status=? WHERE id=? [42122-224]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:514)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	at org.h2.message.DbException.get(DbException.java:223)
+	at org.h2.message.DbException.get(DbException.java:199)
+	at org.h2.table.Table.getColumn(Table.java:759)
+	at org.h2.command.Parser.readTableColumn(Parser.java:984)
+	at org.h2.command.Parser.readUpdateSetClause(Parser.java:1071)
+	at org.h2.command.Parser.parseUpdate(Parser.java:1024)
+	at org.h2.command.Parser.parsePrepared(Parser.java:765)
+	at org.h2.command.Parser.parse(Parser.java:592)
+	at org.h2.command.Parser.parse(Parser.java:564)
+	at org.h2.command.Parser.prepareCommand(Parser.java:483)
+	at org.h2.engine.SessionLocal.prepareLocal(SessionLocal.java:639)
+	at org.h2.engine.SessionLocal.prepareCommand(SessionLocal.java:559)
+	at org.h2.jdbc.JdbcConnection.prepareCommand(JdbcConnection.java:1166)
+	at org.h2.jdbc.JdbcPreparedStatement.<init>(JdbcPreparedStatement.java:93)
+	at org.h2.jdbc.JdbcConnection.prepareStatement(JdbcConnection.java:316)
+	at com.fabiha.sms.repository.db.StudentRepositoryH2Impl.update(StudentRepositoryH2Impl.java:89)
+	at com.fabiha.sms.main.StudentManagementSystem.main(MainApp.java:88)
+2026-02-16 12:53:17.959016+05:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLNonTransientException: Method is only allowed for a query. Use execute or executeUpdate instead of executeQuery; SQL statement:
+DELETE FROM students WHERE id = ? [90002-224]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:566)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	at org.h2.message.DbException.get(DbException.java:223)
+	at org.h2.message.DbException.get(DbException.java:199)
+	at org.h2.message.DbException.get(DbException.java:188)
+	at org.h2.command.Prepared.query(Prepared.java:256)
+	at org.h2.command.CommandContainer.query(CommandContainer.java:252)
+	at org.h2.command.Command.executeQuery(Command.java:192)
+	at org.h2.jdbc.JdbcPreparedStatement.executeQuery(JdbcPreparedStatement.java:131)
+	at com.fabiha.sms.repository.db.StudentRepositoryH2Impl.deletedById(StudentRepositoryH2Impl.java:78)
+	at com.fabiha.sms.main.StudentManagementSystem.main(MainApp.java:93)
+2026-02-16 12:53:36.572971+05:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLDataException: Data conversion error converting "INACTIVE"; SQL statement:
+UPDATE students SET roll_no=?, full_name=?, email=?, contact=?, address=?, dob=?, department=?, semester=?, academic_year=?, admission_date=?, status=? WHERE id=? [22018-224]
+2026-02-16 12:53:36.612666+05:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLNonTransientException: Method is only allowed for a query. Use execute or executeUpdate instead of executeQuery; SQL statement:
+DELETE FROM students WHERE id = ? [90002-224]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:566)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	at org.h2.message.DbException.get(DbException.java:223)
+	at org.h2.message.DbException.get(DbException.java:199)
+	at org.h2.message.DbException.get(DbException.java:188)
+	at org.h2.command.Prepared.query(Prepared.java:256)
+	at org.h2.command.CommandContainer.query(CommandContainer.java:252)
+	at org.h2.command.Command.executeQuery(Command.java:192)
+	at org.h2.jdbc.JdbcPreparedStatement.executeQuery(JdbcPreparedStatement.java:131)
+	at com.fabiha.sms.repository.db.StudentRepositoryH2Impl.deletedById(StudentRepositoryH2Impl.java:78)
+	at com.fabiha.sms.main.StudentManagementSystem.main(MainApp.java:93)
+2026-02-16 13:02:00.661547+05:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLDataException: Parameter "#1" is not set; SQL statement:
+UPDATE students SET roll_no=?, full_name=?, email=?, contact=?, address=?, dob=?, department=?, semester=?, academic_year=?, admission_date=?, status=? WHERE id=? [90012-224]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:658)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	at org.h2.message.DbException.get(DbException.java:223)
+	at org.h2.message.DbException.get(DbException.java:199)
+	at org.h2.expression.Parameter.checkSet(Parameter.java:75)
+	at org.h2.command.Prepared.checkParameters(Prepared.java:207)
+	at org.h2.command.CommandContainer.update(CommandContainer.java:159)
+	at org.h2.command.Command.executeUpdate(Command.java:256)
+	at org.h2.jdbc.JdbcPreparedStatement.executeUpdateInternal(JdbcPreparedStatement.java:216)
+	at org.h2.jdbc.JdbcPreparedStatement.executeUpdate(JdbcPreparedStatement.java:174)
+	at com.fabiha.sms.repository.db.StudentRepositoryH2Impl.update(StudentRepositoryH2Impl.java:103)
+	at com.fabiha.sms.main.StudentManagementSystem.main(MainApp.java:88)
+2026-02-16 13:02:00.704434+05:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLNonTransientException: Method is only allowed for a query. Use execute or executeUpdate instead of executeQuery; SQL statement:
+DELETE FROM students WHERE id = ? [90002-224]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:566)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	at org.h2.message.DbException.get(DbException.java:223)
+	at org.h2.message.DbException.get(DbException.java:199)
+	at org.h2.message.DbException.get(DbException.java:188)
+	at org.h2.command.Prepared.query(Prepared.java:256)
+	at org.h2.command.CommandContainer.query(CommandContainer.java:252)
+	at org.h2.command.Command.executeQuery(Command.java:192)
+	at org.h2.jdbc.JdbcPreparedStatement.executeQuery(JdbcPreparedStatement.java:131)
+	at com.fabiha.sms.repository.db.StudentRepositoryH2Impl.deletedById(StudentRepositoryH2Impl.java:78)
+	at com.fabiha.sms.main.StudentManagementSystem.main(MainApp.java:93)
+2026-02-16 13:03:15.810638+05:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLDataException: Invalid value "10" for parameter "parameterIndex" [90008-224]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:658)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	at org.h2.message.DbException.get(DbException.java:223)
+	at org.h2.message.DbException.getInvalidValueException(DbException.java:298)
+	at org.h2.jdbc.JdbcPreparedStatement.setParameter(JdbcPreparedStatement.java:1408)
+	at org.h2.jdbc.JdbcPreparedStatement.setInt(JdbcPreparedStatement.java:372)
+	at com.fabiha.sms.repository.db.StudentRepositoryH2Impl.update(StudentRepositoryH2Impl.java:99)
+	at com.fabiha.sms.main.StudentManagementSystem.main(MainApp.java:88)
+2026-02-16 13:03:15.849468+05:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLNonTransientException: Method is only allowed for a query. Use execute or executeUpdate instead of executeQuery; SQL statement:
+DELETE FROM students WHERE id = ? [90002-224]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:566)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	at org.h2.message.DbException.get(DbException.java:223)
+	at org.h2.message.DbException.get(DbException.java:199)
+	at org.h2.message.DbException.get(DbException.java:188)
+	at org.h2.command.Prepared.query(Prepared.java:256)
+	at org.h2.command.CommandContainer.query(CommandContainer.java:252)
+	at org.h2.command.Command.executeQuery(Command.java:192)
+	at org.h2.jdbc.JdbcPreparedStatement.executeQuery(JdbcPreparedStatement.java:131)
+	at com.fabiha.sms.repository.db.StudentRepositoryH2Impl.deletedById(StudentRepositoryH2Impl.java:78)
+	at com.fabiha.sms.main.StudentManagementSystem.main(MainApp.java:93)
+2026-02-16 13:04:22.433719+05:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLDataException: Data conversion error converting "INACTIVE"; SQL statement:
+UPDATE students SET roll_no=?, full_name=?, email=?, contact=?, address=?, dob=?, department=?, semester=?, academic_year=?, admission_date=?, status=? WHERE id=? [22018-224]
+2026-02-16 13:04:22.478702+05:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLNonTransientException: Method is only allowed for a query. Use execute or executeUpdate instead of executeQuery; SQL statement:
+DELETE FROM students WHERE id = ? [90002-224]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:566)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	at org.h2.message.DbException.get(DbException.java:223)
+	at org.h2.message.DbException.get(DbException.java:199)
+	at org.h2.message.DbException.get(DbException.java:188)
+	at org.h2.command.Prepared.query(Prepared.java:256)
+	at org.h2.command.CommandContainer.query(CommandContainer.java:252)
+	at org.h2.command.Command.executeQuery(Command.java:192)
+	at org.h2.jdbc.JdbcPreparedStatement.executeQuery(JdbcPreparedStatement.java:131)
+	at com.fabiha.sms.repository.db.StudentRepositoryH2Impl.deletedById(StudentRepositoryH2Impl.java:78)
+	at com.fabiha.sms.main.StudentManagementSystem.main(MainApp.java:93)
+2026-02-16 14:54:12.126780+05:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLDataException: Data conversion error converting "INACTIVE"; SQL statement:
+UPDATE students SET roll_no=?, full_name=?, email=?, contact=?, address=?, dob=?, department=?, semester=?, academic_year=?, admission_date=?, status=? WHERE id=? [22018-224]
+2026-02-16 14:54:12.266405+05:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLNonTransientException: Method is only allowed for a query. Use execute or executeUpdate instead of executeQuery; SQL statement:
+DELETE FROM students WHERE id = ? [90002-224]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:566)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	at org.h2.message.DbException.get(DbException.java:223)
+	at org.h2.message.DbException.get(DbException.java:199)
+	at org.h2.message.DbException.get(DbException.java:188)
+	at org.h2.command.Prepared.query(Prepared.java:256)
+	at org.h2.command.CommandContainer.query(CommandContainer.java:252)
+	at org.h2.command.Command.executeQuery(Command.java:192)
+	at org.h2.jdbc.JdbcPreparedStatement.executeQuery(JdbcPreparedStatement.java:131)
+	at com.fabiha.sms.repository.db.StudentRepositoryH2Impl.deletedById(StudentRepositoryH2Impl.java:78)
+	at com.fabiha.sms.main.StudentManagementSystem.main(MainApp.java:93)
+2026-02-16 15:24:04.922679+05:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLDataException: Parameter "#12" is not set; SQL statement:
+UPDATE students SET roll_no=?, full_name=?, email=?, contact=?, address=?, dob=?, department=?, semester=?, academic_year=?, admission_date=?, status=? WHERE id=? [90012-224]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:658)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	at org.h2.message.DbException.get(DbException.java:223)
+	at org.h2.message.DbException.get(DbException.java:199)
+	at org.h2.expression.Parameter.checkSet(Parameter.java:75)
+	at org.h2.command.Prepared.checkParameters(Prepared.java:207)
+	at org.h2.command.CommandContainer.update(CommandContainer.java:159)
+	at org.h2.command.Command.executeUpdate(Command.java:256)
+	at org.h2.jdbc.JdbcPreparedStatement.executeUpdateInternal(JdbcPreparedStatement.java:216)
+	at org.h2.jdbc.JdbcPreparedStatement.executeUpdate(JdbcPreparedStatement.java:174)
+	at com.fabiha.sms.repository.db.StudentRepositoryH2Impl.update(StudentRepositoryH2Impl.java:102)
+	at com.fabiha.sms.main.StudentManagementSystem.main(MainApp.java:88)
+2026-02-16 15:24:05.012890+05:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLNonTransientException: Method is only allowed for a query. Use execute or executeUpdate instead of executeQuery; SQL statement:
+DELETE FROM students WHERE id = ? [90002-224]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:566)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	at org.h2.message.DbException.get(DbException.java:223)
+	at org.h2.message.DbException.get(DbException.java:199)
+	at org.h2.message.DbException.get(DbException.java:188)
+	at org.h2.command.Prepared.query(Prepared.java:256)
+	at org.h2.command.CommandContainer.query(CommandContainer.java:252)
+	at org.h2.command.Command.executeQuery(Command.java:192)
+	at org.h2.jdbc.JdbcPreparedStatement.executeQuery(JdbcPreparedStatement.java:131)
+	at com.fabiha.sms.repository.db.StudentRepositoryH2Impl.deletedById(StudentRepositoryH2Impl.java:78)
+	at com.fabiha.sms.main.StudentManagementSystem.main(MainApp.java:93)
+2026-02-16 15:25:59.261141+05:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLDataException: Parameter "#12" is not set; SQL statement:
+UPDATE students SET roll_no=?, full_name=?, email=?, contact=?, address=?, dob=?, department=?, semester=?, academic_year=?, admission_date=?, status=? WHERE id=? [90012-224]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:658)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	at org.h2.message.DbException.get(DbException.java:223)
+	at org.h2.message.DbException.get(DbException.java:199)
+	at org.h2.expression.Parameter.checkSet(Parameter.java:75)
+	at org.h2.command.Prepared.checkParameters(Prepared.java:207)
+	at org.h2.command.CommandContainer.update(CommandContainer.java:159)
+	at org.h2.command.Command.executeUpdate(Command.java:256)
+	at org.h2.jdbc.JdbcPreparedStatement.executeUpdateInternal(JdbcPreparedStatement.java:216)
+	at org.h2.jdbc.JdbcPreparedStatement.executeUpdate(JdbcPreparedStatement.java:174)
+	at com.fabiha.sms.repository.db.StudentRepositoryH2Impl.update(StudentRepositoryH2Impl.java:101)
+	at com.fabiha.sms.main.StudentManagementSystem.main(MainApp.java:88)
+2026-02-16 15:39:42.583742+05:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLDataException: Parameter "#10" is not set; SQL statement:
+UPDATE students SET roll_no=?, full_name=?, email=?, contact=?, address=?, department=?, semester=?, academic_year=?, status=? WHERE id=? [90012-224]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:658)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	at org.h2.message.DbException.get(DbException.java:223)
+	at org.h2.message.DbException.get(DbException.java:199)
+	at org.h2.expression.Parameter.checkSet(Parameter.java:75)
+	at org.h2.command.Prepared.checkParameters(Prepared.java:207)
+	at org.h2.command.CommandContainer.update(CommandContainer.java:159)
+	at org.h2.command.Command.executeUpdate(Command.java:256)
+	at org.h2.jdbc.JdbcPreparedStatement.executeUpdateInternal(JdbcPreparedStatement.java:216)
+	at org.h2.jdbc.JdbcPreparedStatement.executeUpdate(JdbcPreparedStatement.java:174)
+	at com.fabiha.sms.repository.db.StudentRepositoryH2Impl.update(StudentRepositoryH2Impl.java:99)
+	at com.fabiha.sms.main.StudentManagementSystem.main(MainApp.java:88)
+2026-02-16 15:51:14.495654+05:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "STUDENTS" not found (this database is empty); SQL statement:
+SELECT * FROM students [42104-224]
+2026-02-16 15:51:14.556309+05:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "STUDENTS" not found (this database is empty); SQL statement:
+INSERT INTO students (id, roll_no, full_name, email, contact, address, dob, department, semester, academic_year, admission_date, status)VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) [42104-224]
+2026-02-16 15:51:14.587980+05:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "STUDENTS" not found (this database is empty); SQL statement:
+INSERT INTO students (id, roll_no, full_name, email, contact, address, dob, department, semester, academic_year, admission_date, status)VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) [42104-224]
+2026-02-16 15:51:14.617850+05:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "STUDENTS" not found (this database is empty); SQL statement:
+INSERT INTO students (id, roll_no, full_name, email, contact, address, dob, department, semester, academic_year, admission_date, status)VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) [42104-224]
+2026-02-16 15:51:14.643751+05:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "STUDENTS" not found (this database is empty); SQL statement:
+INSERT INTO students (id, roll_no, full_name, email, contact, address, dob, department, semester, academic_year, admission_date, status)VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) [42104-224]
+2026-02-16 15:51:14.671776+05:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "STUDENTS" not found (this database is empty); SQL statement:
+INSERT INTO students (id, roll_no, full_name, email, contact, address, dob, department, semester, academic_year, admission_date, status)VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) [42104-224]
+2026-02-25 12:47:52.378170+05:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Syntax error in SQL statement "CREATE TABLE IF NOT EXISTS course_offering(\000aid int PRIMARY KEY AUTO_INCREMENT,\000acourse_id int NOT NULL,\000ainstructor_id INT,\000asemester INT,\000a[*]year INT,\000amax_students INT,\000aFOREIGN KEY (course_id) REFERENCES course(id),\000aFOREIGN KEY (instructor_id) REFERENCES instructor(id)\000aON DELETE SET NULL\000a);\000a"; expected "identifier"; SQL statement:
+CREATE TABLE IF NOT EXISTS course_offering(
+id int PRIMARY KEY AUTO_INCREMENT,
+course_id int NOT NULL,
+instructor_id INT,
+semester INT,
+year INT,
+max_students INT,
+FOREIGN KEY (course_id) REFERENCES course(id),
+FOREIGN KEY (instructor_id) REFERENCES instructor(id)
+ON DELETE SET NULL
+);
+ [42001-224]
+2026-02-25 12:58:47.341660+05:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Syntax error in SQL statement "CREATE TABLE IF NOT EXISTS enrollment\000a[*]id int PRIMARY KEY AUTO_INCREMENT,\000astudent_id INT NOT NULL,\000aoffering_id INT NOT NULL,\000astatus VARCHAR(20),\000aFOREIGN KEY (student_id) REFERENCES student(id),\000aFOREIGN KEY (offering_id) REFERENCES offering(id)\000a);\000a"; SQL statement:
+CREATE TABLE IF NOT EXISTS enrollment
+id int PRIMARY KEY AUTO_INCREMENT,
+student_id INT NOT NULL,
+offering_id INT NOT NULL,
+status VARCHAR(20),
+FOREIGN KEY (student_id) REFERENCES student(id),
+FOREIGN KEY (offering_id) REFERENCES offering(id)
+);
+ [42000-224]
+2026-02-25 12:59:37.642208+05:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "STUDENT" not found; SQL statement:
+CREATE TABLE IF NOT EXISTS enrollment(
+id int PRIMARY KEY AUTO_INCREMENT,
+student_id INT NOT NULL,
+offering_id INT NOT NULL,
+status VARCHAR(20),
+FOREIGN KEY (student_id) REFERENCES student(id),
+FOREIGN KEY (offering_id) REFERENCES offering(id)
+) [42102-224]
+2026-02-25 13:00:24.413849+05:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "OFFERING" not found; SQL statement:
+CREATE TABLE IF NOT EXISTS enrollment(
+id int PRIMARY KEY AUTO_INCREMENT,
+student_id INT NOT NULL,
+offering_id INT NOT NULL,
+status VARCHAR(20),
+FOREIGN KEY (student_id) REFERENCES students(id),
+FOREIGN KEY (offering_id) REFERENCES offering(id)
+) [42102-224]
+2026-02-25 13:02:01.841331+05:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Column "STUDENT" not found; SQL statement:
+SELECT STUDENT WHERE ID = 3 [42122-224]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:514)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	at org.h2.message.DbException.get(DbException.java:223)
+	at org.h2.message.DbException.get(DbException.java:199)
+	at org.h2.expression.ExpressionColumn.getColumnException(ExpressionColumn.java:244)
+	at org.h2.expression.ExpressionColumn.optimizeOther(ExpressionColumn.java:226)
+	at org.h2.expression.ExpressionColumn.optimize(ExpressionColumn.java:213)
+	at org.h2.command.query.Select.prepareExpressions(Select.java:1170)
+	at org.h2.command.query.Query.prepare(Query.java:218)
+	at org.h2.command.Parser.prepareCommand(Parser.java:489)
+	at org.h2.engine.SessionLocal.prepareLocal(SessionLocal.java:639)
+	at org.h2.engine.SessionLocal.prepareCommand(SessionLocal.java:559)
+	at org.h2.jdbc.JdbcConnection.prepareCommand(JdbcConnection.java:1166)
+	at org.h2.jdbc.JdbcStatement.executeInternal(JdbcStatement.java:245)
+	at org.h2.jdbc.JdbcStatement.execute(JdbcStatement.java:231)
+	at org.h2.server.web.WebApp.getResult(WebApp.java:1345)
+	at org.h2.server.web.WebApp.query(WebApp.java:1143)
+	at org.h2.server.web.WebApp$1.next(WebApp.java:1109)
+	at org.h2.server.web.WebApp$1.next(WebApp.java:1096)
+	at org.h2.server.web.WebThread.process(WebThread.java:190)
+	at org.h2.server.web.WebThread.run(WebThread.java:103)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-02-25 14:25:31.303704+05:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Column count does not match; SQL statement:
+INSERT INTO INSTRUCTOR (ID, FULL_NAME, EMAIL, CONTACT, DEPARTMENT, STATUS) 
+VALUES(1,'Ali','ali@gmail.com',036751869,'Physics','Active'),
+(2,'Muhammad','muhammad@gmail.com',036893732,'Maths','Inactive'),
+('Hamza','hamza@gmail.com',038649270,'Computer','Active'),
+('John','john@gmail.com',0323869792,'Calculus','Inactive'),
+('Dua','dua@gmail.com',0367649703,'English','Active') [21002-224]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:514)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	at org.h2.message.DbException.get(DbException.java:223)
+	at org.h2.message.DbException.get(DbException.java:199)
+	at org.h2.message.DbException.get(DbException.java:188)
+	at org.h2.command.dml.Insert.doPrepare(Insert.java:295)
+	at org.h2.command.dml.DataChangeStatement.prepare(DataChangeStatement.java:37)
+	at org.h2.command.Parser.prepareCommand(Parser.java:489)
+	at org.h2.engine.SessionLocal.prepareLocal(SessionLocal.java:639)
+	at org.h2.engine.SessionLocal.prepareCommand(SessionLocal.java:559)
+	at org.h2.jdbc.JdbcConnection.prepareCommand(JdbcConnection.java:1166)
+	at org.h2.jdbc.JdbcStatement.executeInternal(JdbcStatement.java:245)
+	at org.h2.jdbc.JdbcStatement.execute(JdbcStatement.java:231)
+	at org.h2.server.web.WebApp.getResult(WebApp.java:1345)
+	at org.h2.server.web.WebApp.query(WebApp.java:1143)
+	at org.h2.server.web.WebApp$1.next(WebApp.java:1109)
+	at org.h2.server.web.WebApp$1.next(WebApp.java:1096)
+	at org.h2.server.web.WebThread.process(WebThread.java:190)
+	at org.h2.server.web.WebThread.run(WebThread.java:103)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-02-25 14:29:45.508469+05:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Syntax error in SQL statement "INSERT INTO INSTRUCTOR (ID, FULL_NAME, EMAIL, CONTACT, DEPARTMENT, STATUS) \000d\000aVALUES(6,'Altan','altan@gmail.com',0366492002,'Discrete Maths','Active'),\000d\000a(7,'William','william@gmail.com',0334972047,'Microprocfessors','Inactive'),\000d\000a(8,'Yusuf','yusuf@gmail.com',036462902,'OOP','Actie'),\000d\000a(9,'Zehra,'zehra@gmail.com',0376239827,'DSA','Active[*]');"; SQL statement:
+INSERT INTO INSTRUCTOR (ID, FULL_NAME, EMAIL, CONTACT, DEPARTMENT, STATUS) 
+VALUES(6,'Altan','altan@gmail.com',0366492002,'Discrete Maths','Active'),
+(7,'William','william@gmail.com',0334972047,'Microprocfessors','Inactive'),
+(8,'Yusuf','yusuf@gmail.com',036462902,'OOP','Actie'),
+(9,'Zehra,'zehra@gmail.com',0376239827,'DSA','Active'); [42000-224]
+2026-02-25 14:29:55.774431+05:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Syntax error in SQL statement "INSERT INTO INSTRUCTOR (ID, FULL_NAME, EMAIL, CONTACT, DEPARTMENT, STATUS) \000d\000aVALUES(6,'Altan','altan@gmail.com',0366492002,'Discrete Maths','Active'),\000d\000a(7,'William','william@gmail.com',0334972047,'Microprocfessors','Inactive'),\000d\000a(8,'Yusuf','yusuf@gmail.com',036462902,'OOP','Actie'),\000d\000a(9,'Zehra,'zehra@gmail.com',0376239827,'DSA','Active[*]');"; SQL statement:
+INSERT INTO INSTRUCTOR (ID, FULL_NAME, EMAIL, CONTACT, DEPARTMENT, STATUS) 
+VALUES(6,'Altan','altan@gmail.com',0366492002,'Discrete Maths','Active'),
+(7,'William','william@gmail.com',0334972047,'Microprocfessors','Inactive'),
+(8,'Yusuf','yusuf@gmail.com',036462902,'OOP','Actie'),
+(9,'Zehra,'zehra@gmail.com',0376239827,'DSA','Active'); [42000-224]
+2026-02-25 14:30:04.233341+05:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Syntax error in SQL statement "INSERT INTO INSTRUCTOR (ID, FULL_NAME, EMAIL, CONTACT, DEPARTMENT, STATUS) \000d\000aVALUES(6,'Altan','altan@gmail.com',0366492002,'Discrete Maths','Active'),\000d\000a(7,'William','william@gmail.com',0334972047,'Microprocfessors','Inactive'),\000d\000a(8,'Yusuf','yusuf@gmail.com',036462902,'OOP','Active'),\000d\000a(9,'Zehra,'zehra@gmail.com',0376239827,'DSA','Active[*]');"; SQL statement:
+INSERT INTO INSTRUCTOR (ID, FULL_NAME, EMAIL, CONTACT, DEPARTMENT, STATUS) 
+VALUES(6,'Altan','altan@gmail.com',0366492002,'Discrete Maths','Active'),
+(7,'William','william@gmail.com',0334972047,'Microprocfessors','Inactive'),
+(8,'Yusuf','yusuf@gmail.com',036462902,'OOP','Active'),
+(9,'Zehra,'zehra@gmail.com',0376239827,'DSA','Active'); [42000-224]
+2026-02-25 14:30:06.635527+05:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Syntax error in SQL statement "INSERT INTO INSTRUCTOR (ID, FULL_NAME, EMAIL, CONTACT, DEPARTMENT, STATUS) \000d\000aVALUES(6,'Altan','altan@gmail.com',0366492002,'Discrete Maths','Active'),\000d\000a(7,'William','william@gmail.com',0334972047,'Microprocfessors','Inactive'),\000d\000a(8,'Yusuf','yusuf@gmail.com',036462902,'OOP','Active'),\000d\000a(9,'Zehra,'zehra@gmail.com',0376239827,'DSA','Active[*]');"; SQL statement:
+INSERT INTO INSTRUCTOR (ID, FULL_NAME, EMAIL, CONTACT, DEPARTMENT, STATUS) 
+VALUES(6,'Altan','altan@gmail.com',0366492002,'Discrete Maths','Active'),
+(7,'William','william@gmail.com',0334972047,'Microprocfessors','Inactive'),
+(8,'Yusuf','yusuf@gmail.com',036462902,'OOP','Active'),
+(9,'Zehra,'zehra@gmail.com',0376239827,'DSA','Active'); [42000-224]
+2026-02-25 14:30:30.867470+05:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Syntax error in SQL statement "INSERT INTO INSTRUCTOR (ID, FULL_NAME, EMAIL, CONTACT, DEPARTMENT, STATUS) \000d\000aVALUES(6,'Altan','altan@gmail.com',0366492002,'Discrete Maths','Active'),\000d\000a(7,'William',william[*]@gmail.com',0334972047,'Microprocfessors','Inactive'),\000d\000a(8,'Yusuf','yusuf@gmail.com',036462902,'OOP','Active'),\000d\000a(9,'Zehra,'zehra@gmail.com',0376239827,'DSA','Active')"; expected "(, ., [, ., ::, AT, FORMAT, *, /, %, +, -, ||, NOT, IS, ILIKE, REGEXP, AND, OR, ,, )"; SQL statement:
+INSERT INTO INSTRUCTOR (ID, FULL_NAME, EMAIL, CONTACT, DEPARTMENT, STATUS) 
+VALUES(6,'Altan','altan@gmail.com',0366492002,'Discrete Maths','Active'),
+(7,'William',william@gmail.com',0334972047,'Microprocfessors','Inactive'),
+(8,'Yusuf','yusuf@gmail.com',036462902,'OOP','Active'),
+(9,'Zehra,'zehra@gmail.com',0376239827,'DSA','Active') [42001-224]
+2026-02-25 14:49:25.402969+05:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Column "MATHS" not found; SQL statement:
+UPDATE INSTRUCTOR
+SET DEPARTMENT = CASE
+    WHEN ID = 4 THEN Maths
+    WHEN ID = 5 THEN Computer
+    WHEN ID = 6 THEN Psychology
+    WHEN ID = 7 THEN Physiology
+    WHEN ID = 8 THEN Maths
+    WHEN ID = 9 THEN Computer
+    WHEN ID = 10 THEN Physiology
+    WHEN ID = 11 THEN Sociology
+    WHEN ID = 12 THEN Chemistry
+    WHEN ID = 13 THEN Mechanical
+    ELSE DEPARTMENT
+END
+WHERE ID IN (3,4,5,6,7,8,9,10,11,12,13) [42122-224]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:514)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	at org.h2.message.DbException.get(DbException.java:223)
+	at org.h2.message.DbException.get(DbException.java:199)
+	at org.h2.expression.ExpressionColumn.getColumnException(ExpressionColumn.java:244)
+	at org.h2.expression.ExpressionColumn.optimizeOther(ExpressionColumn.java:226)
+	at org.h2.expression.ExpressionColumn.optimize(ExpressionColumn.java:213)
+	at org.h2.expression.SearchedCase.optimize(SearchedCase.java:47)
+	at org.h2.command.dml.SetClauseList$SetSimple.mapAndOptimize(SetClauseList.java:409)
+	at org.h2.command.dml.SetClauseList.mapAndOptimize(SetClauseList.java:219)
+	at org.h2.command.dml.Update.doPrepare(Update.java:132)
+	at org.h2.command.dml.DataChangeStatement.prepare(DataChangeStatement.java:37)
+	at org.h2.command.Parser.prepareCommand(Parser.java:489)
+	at org.h2.engine.SessionLocal.prepareLocal(SessionLocal.java:639)
+	at org.h2.engine.SessionLocal.prepareCommand(SessionLocal.java:559)
+	at org.h2.jdbc.JdbcConnection.prepareCommand(JdbcConnection.java:1166)
+	at org.h2.jdbc.JdbcStatement.executeInternal(JdbcStatement.java:245)
+	at org.h2.jdbc.JdbcStatement.execute(JdbcStatement.java:231)
+	at org.h2.server.web.WebApp.getResult(WebApp.java:1345)
+	at org.h2.server.web.WebApp.query(WebApp.java:1143)
+	at org.h2.server.web.WebApp$1.next(WebApp.java:1109)
+	at org.h2.server.web.WebApp$1.next(WebApp.java:1096)
+	at org.h2.server.web.WebThread.process(WebThread.java:190)
+	at org.h2.server.web.WebThread.run(WebThread.java:103)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-02-26 12:46:54.211059+05:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLDataException: Parameter "#1" is not set; SQL statement:
+INSERT INTO students (id, roll_no, full_name, email, contact, address, dob, department, semester, academic_year, admission_date, status)VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) [90012-224]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:658)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	at org.h2.message.DbException.get(DbException.java:223)
+	at org.h2.message.DbException.get(DbException.java:199)
+	at org.h2.expression.Parameter.checkSet(Parameter.java:75)
+	at org.h2.command.Prepared.checkParameters(Prepared.java:207)
+	at org.h2.command.CommandContainer.update(CommandContainer.java:159)
+	at org.h2.command.Command.executeUpdate(Command.java:256)
+	at org.h2.jdbc.JdbcPreparedStatement.executeUpdateInternal(JdbcPreparedStatement.java:216)
+	at org.h2.jdbc.JdbcPreparedStatement.executeUpdate(JdbcPreparedStatement.java:174)
+	at com.fabiha.sms.repository.db.StudentRepositoryH2Impl.save(StudentRepositoryH2Impl.java:36)
+	at com.fabiha.sms.service.StudentService.addStudent(StudentService.java:24)
+	at com.fabiha.sms.ui.ConsoleMenu.addStudent(ConsoleMenu.java:287)
+	at com.fabiha.sms.ui.ConsoleMenu.showStudentManagement(ConsoleMenu.java:104)
+	at com.fabiha.sms.ui.ConsoleMenu.showAdminMenu(ConsoleMenu.java:71)
+	at com.fabiha.sms.ui.ConsoleMenu.launchMenu(ConsoleMenu.java:45)
+	at com.fabiha.sms.ui.ConsoleMenu.start(ConsoleMenu.java:38)
+	at com.fabiha.sms.main.StudentManagementSystem.main(MainApp.java:24)
+2026-02-26 13:08:12.143227+05:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Cannot drop "STUDENTS" because "CONSTRAINT_23" depends on it; SQL statement:
+DROP TABLE STUDENTS [90107-224]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:644)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	at org.h2.message.DbException.get(DbException.java:223)
+	at org.h2.command.ddl.DropTable.prepareDrop(DropTable.java:108)
+	at org.h2.command.ddl.DropTable.update(DropTable.java:133)
+	at org.h2.command.CommandContainer.update(CommandContainer.java:169)
+	at org.h2.command.Command.executeUpdate(Command.java:256)
+	at org.h2.jdbc.JdbcStatement.executeInternal(JdbcStatement.java:262)
+	at org.h2.jdbc.JdbcStatement.execute(JdbcStatement.java:231)
+	at org.h2.server.web.WebApp.getResult(WebApp.java:1345)
+	at org.h2.server.web.WebApp.query(WebApp.java:1143)
+	at org.h2.server.web.WebApp$1.next(WebApp.java:1109)
+	at org.h2.server.web.WebApp$1.next(WebApp.java:1096)
+	at org.h2.server.web.WebThread.process(WebThread.java:190)
+	at org.h2.server.web.WebThread.run(WebThread.java:103)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-02-26 13:08:23.829979+05:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Cannot drop "STUDENTS" because "CONSTRAINT_23" depends on it; SQL statement:
+DROP TABLE STUDENTS [90107-224]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:644)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	at org.h2.message.DbException.get(DbException.java:223)
+	at org.h2.command.ddl.DropTable.prepareDrop(DropTable.java:108)
+	at org.h2.command.ddl.DropTable.update(DropTable.java:133)
+	at org.h2.command.CommandContainer.update(CommandContainer.java:169)
+	at org.h2.command.Command.executeUpdate(Command.java:256)
+	at org.h2.jdbc.JdbcStatement.executeInternal(JdbcStatement.java:262)
+	at org.h2.jdbc.JdbcStatement.execute(JdbcStatement.java:231)
+	at org.h2.server.web.WebApp.getResult(WebApp.java:1345)
+	at org.h2.server.web.WebApp.query(WebApp.java:1143)
+	at org.h2.server.web.WebApp$1.next(WebApp.java:1109)
+	at org.h2.server.web.WebApp$1.next(WebApp.java:1096)
+	at org.h2.server.web.WebThread.process(WebThread.java:190)
+	at org.h2.server.web.WebThread.run(WebThread.java:103)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-02-26 13:08:25.832235+05:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Cannot drop "STUDENTS" because "CONSTRAINT_23" depends on it; SQL statement:
+DROP TABLE STUDENTS [90107-224]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:644)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	at org.h2.message.DbException.get(DbException.java:223)
+	at org.h2.command.ddl.DropTable.prepareDrop(DropTable.java:108)
+	at org.h2.command.ddl.DropTable.update(DropTable.java:133)
+	at org.h2.command.CommandContainer.update(CommandContainer.java:169)
+	at org.h2.command.Command.executeUpdate(Command.java:256)
+	at org.h2.jdbc.JdbcStatement.executeInternal(JdbcStatement.java:262)
+	at org.h2.jdbc.JdbcStatement.execute(JdbcStatement.java:231)
+	at org.h2.server.web.WebApp.getResult(WebApp.java:1345)
+	at org.h2.server.web.WebApp.query(WebApp.java:1143)
+	at org.h2.server.web.WebApp$1.next(WebApp.java:1109)
+	at org.h2.server.web.WebApp$1.next(WebApp.java:1096)
+	at org.h2.server.web.WebThread.process(WebThread.java:190)
+	at org.h2.server.web.WebThread.run(WebThread.java:103)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-02-26 13:09:40.676951+05:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "STUDENT" not found; SQL statement:
+DROP TABLE STUDENT [42102-224]
+2026-02-26 13:32:30.326736+05:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Syntax error in SQL statement "[*]SLECT * FROM STUDENTS"; expected "SAVEPOINT, SCRIPT, SHUTDOWN"; SQL statement:
+SLECT * FROM STUDENTS [42001-224]
+2026-02-27 08:01:09.047331+05:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "COURSE_COURSE" not found; SQL statement:
+SELECT * FROM COURSE_COURSE [42102-224]
+2026-02-27 08:24:00.838381+05:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Syntax error in SQL statement "DROP TABLE [*]* FROM COURSE"; expected "identifier"; SQL statement:
+DROP TABLE * FROM COURSE [42001-224]
+2026-02-27 08:24:17.313652+05:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Syntax error in SQL statement "DROP TABLE  [*]FROM COURSE"; expected "identifier"; SQL statement:
+DROP TABLE  FROM COURSE [42001-224]
+2026-02-27 08:25:15.843635+05:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Cannot drop "COURSE" because "CONSTRAINT_47" depends on it; SQL statement:
+DROP TABLE COURSE [90107-224]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:644)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	at org.h2.message.DbException.get(DbException.java:223)
+	at org.h2.command.ddl.DropTable.prepareDrop(DropTable.java:108)
+	at org.h2.command.ddl.DropTable.update(DropTable.java:133)
+	at org.h2.command.CommandContainer.update(CommandContainer.java:169)
+	at org.h2.command.Command.executeUpdate(Command.java:256)
+	at org.h2.jdbc.JdbcStatement.executeInternal(JdbcStatement.java:262)
+	at org.h2.jdbc.JdbcStatement.execute(JdbcStatement.java:231)
+	at org.h2.server.web.WebApp.getResult(WebApp.java:1345)
+	at org.h2.server.web.WebApp.query(WebApp.java:1143)
+	at org.h2.server.web.WebApp$1.next(WebApp.java:1109)
+	at org.h2.server.web.WebApp$1.next(WebApp.java:1096)
+	at org.h2.server.web.WebThread.process(WebThread.java:190)
+	at org.h2.server.web.WebThread.run(WebThread.java:103)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-02-27 08:26:01.215679+05:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Cannot drop "COURSE" because "CONSTRAINT_47" depends on it; SQL statement:
+DROP TABLE COURSE [90107-224]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:644)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	at org.h2.message.DbException.get(DbException.java:223)
+	at org.h2.command.ddl.DropTable.prepareDrop(DropTable.java:108)
+	at org.h2.command.ddl.DropTable.update(DropTable.java:133)
+	at org.h2.command.CommandContainer.update(CommandContainer.java:169)
+	at org.h2.command.Command.executeUpdate(Command.java:256)
+	at org.h2.jdbc.JdbcStatement.executeInternal(JdbcStatement.java:262)
+	at org.h2.jdbc.JdbcStatement.execute(JdbcStatement.java:231)
+	at org.h2.server.web.WebApp.getResult(WebApp.java:1345)
+	at org.h2.server.web.WebApp.query(WebApp.java:1143)
+	at org.h2.server.web.WebApp$1.next(WebApp.java:1109)
+	at org.h2.server.web.WebApp$1.next(WebApp.java:1096)
+	at org.h2.server.web.WebThread.process(WebThread.java:190)
+	at org.h2.server.web.WebThread.run(WebThread.java:103)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-02-27 08:29:52.342582+05:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Cannot drop "COURSE" because "CONSTRAINT_47" depends on it; SQL statement:
+DROP TABLE IF EXISTS COURSE [90107-224]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:644)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	at org.h2.message.DbException.get(DbException.java:223)
+	at org.h2.command.ddl.DropTable.prepareDrop(DropTable.java:108)
+	at org.h2.command.ddl.DropTable.update(DropTable.java:133)
+	at org.h2.command.CommandContainer.update(CommandContainer.java:169)
+	at org.h2.command.Command.executeUpdate(Command.java:256)
+	at org.h2.jdbc.JdbcStatement.executeInternal(JdbcStatement.java:262)
+	at org.h2.jdbc.JdbcStatement.execute(JdbcStatement.java:231)
+	at org.h2.server.web.WebApp.getResult(WebApp.java:1345)
+	at org.h2.server.web.WebApp.query(WebApp.java:1143)
+	at org.h2.server.web.WebApp$1.next(WebApp.java:1109)
+	at org.h2.server.web.WebApp$1.next(WebApp.java:1096)
+	at org.h2.server.web.WebThread.process(WebThread.java:190)
+	at org.h2.server.web.WebThread.run(WebThread.java:103)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-02-27 08:47:09.073563+05:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Column count does not match; SQL statement:
+INSERT INTO enrollment VALUES
+(1, 1, 'Active'),
+(2, 2, 'Active'),
+(3, 3, 'Active'),
+(4, 4, 'Active'),
+(5, 5, 'Completed'),
+(6, 1, 'Active'),
+(7, 2, 'Completed'),
+(8, 3, 'Active'),
+(9, 4, 'Active'),
+(10, 5, 'Active') [21002-224]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:514)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	at org.h2.message.DbException.get(DbException.java:223)
+	at org.h2.message.DbException.get(DbException.java:199)
+	at org.h2.message.DbException.get(DbException.java:188)
+	at org.h2.command.dml.Insert.doPrepare(Insert.java:295)
+	at org.h2.command.dml.DataChangeStatement.prepare(DataChangeStatement.java:37)
+	at org.h2.command.Parser.prepareCommand(Parser.java:489)
+	at org.h2.engine.SessionLocal.prepareLocal(SessionLocal.java:639)
+	at org.h2.engine.SessionLocal.prepareCommand(SessionLocal.java:559)
+	at org.h2.jdbc.JdbcConnection.prepareCommand(JdbcConnection.java:1166)
+	at org.h2.jdbc.JdbcStatement.executeInternal(JdbcStatement.java:245)
+	at org.h2.jdbc.JdbcStatement.execute(JdbcStatement.java:231)
+	at org.h2.server.web.WebApp.getResult(WebApp.java:1345)
+	at org.h2.server.web.WebApp.query(WebApp.java:1143)
+	at org.h2.server.web.WebApp$1.next(WebApp.java:1109)
+	at org.h2.server.web.WebApp$1.next(WebApp.java:1096)
+	at org.h2.server.web.WebThread.process(WebThread.java:190)
+	at org.h2.server.web.WebThread.run(WebThread.java:103)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-02-27 08:48:45.629018+05:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Syntax error in SQL statement "INSERT INTO enrollment VALUES\000d\000a(1,1, 1, 'Active'),\000d\000a(2,2, 2, 'Active'),\000d\000a(3,3 ,3, 'Active'),\000d\000a(4, 4,4, 'Active'),\000d\000a(5, 5,5, 'Completed'),\000d\000a(6, 1,1 [*]'Active'),\000d\000a(7, 2,5 'Completed'),\000d\000a(8, 3,9 'Active'),\000d\000a(9, 4,2 'Active'),\000d\000a(10, 5,6 'Active')"; expected "[, ., ::, AT, FORMAT, *, /, %, +, -, ||, NOT, IS, ILIKE, REGEXP, AND, OR, ,, )"; SQL statement:
+INSERT INTO enrollment VALUES
+(1,1, 1, 'Active'),
+(2,2, 2, 'Active'),
+(3,3 ,3, 'Active'),
+(4, 4,4, 'Active'),
+(5, 5,5, 'Completed'),
+(6, 1,1 'Active'),
+(7, 2,5 'Completed'),
+(8, 3,9 'Active'),
+(9, 4,2 'Active'),
+(10, 5,6 'Active') [42001-224]
+2026-02-27 08:59:24.741958+05:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Column count does not match; SQL statement:
+INSERT INTO course_offering VALUES
+(1, 1,  3, 2025,18),
+(2, 2,  1, 2025,19),
+(3, 3,  2, 2025,15),
+(4, 4,  5, 2025,31),
+(5, 5,  4, 2025,30),
+(6, 6,  6, 2025,24),
+(7, 7,  7, 2025,26),
+(8, 8,  7, 2025,10),
+(9, 9,  8, 2025,16),
+(10, 10,  5, 2025,20) [21002-224]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:514)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	at org.h2.message.DbException.get(DbException.java:223)
+	at org.h2.message.DbException.get(DbException.java:199)
+	at org.h2.message.DbException.get(DbException.java:188)
+	at org.h2.command.dml.Insert.doPrepare(Insert.java:295)
+	at org.h2.command.dml.DataChangeStatement.prepare(DataChangeStatement.java:37)
+	at org.h2.command.Parser.prepareCommand(Parser.java:489)
+	at org.h2.engine.SessionLocal.prepareLocal(SessionLocal.java:639)
+	at org.h2.engine.SessionLocal.prepareCommand(SessionLocal.java:559)
+	at org.h2.jdbc.JdbcConnection.prepareCommand(JdbcConnection.java:1166)
+	at org.h2.jdbc.JdbcStatement.executeInternal(JdbcStatement.java:245)
+	at org.h2.jdbc.JdbcStatement.execute(JdbcStatement.java:231)
+	at org.h2.server.web.WebApp.getResult(WebApp.java:1345)
+	at org.h2.server.web.WebApp.query(WebApp.java:1143)
+	at org.h2.server.web.WebApp$1.next(WebApp.java:1109)
+	at org.h2.server.web.WebApp$1.next(WebApp.java:1096)
+	at org.h2.server.web.WebThread.process(WebThread.java:190)
+	at org.h2.server.web.WebThread.run(WebThread.java:103)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-02-27 08:59:45.814276+05:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Column count does not match; SQL statement:
+INSERT INTO COURSE_OFFERING VALUES
+(1, 1,  3, 2025,18),
+(2, 2,  1, 2025,19),
+(3, 3,  2, 2025,15),
+(4, 4,  5, 2025,31),
+(5, 5,  4, 2025,30),
+(6, 6,  6, 2025,24),
+(7, 7,  7, 2025,26),
+(8, 8,  7, 2025,10),
+(9, 9,  8, 2025,16),
+(10, 10,  5, 2025,20) [21002-224]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:514)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	at org.h2.message.DbException.get(DbException.java:223)
+	at org.h2.message.DbException.get(DbException.java:199)
+	at org.h2.message.DbException.get(DbException.java:188)
+	at org.h2.command.dml.Insert.doPrepare(Insert.java:295)
+	at org.h2.command.dml.DataChangeStatement.prepare(DataChangeStatement.java:37)
+	at org.h2.command.Parser.prepareCommand(Parser.java:489)
+	at org.h2.engine.SessionLocal.prepareLocal(SessionLocal.java:639)
+	at org.h2.engine.SessionLocal.prepareCommand(SessionLocal.java:559)
+	at org.h2.jdbc.JdbcConnection.prepareCommand(JdbcConnection.java:1166)
+	at org.h2.jdbc.JdbcStatement.executeInternal(JdbcStatement.java:245)
+	at org.h2.jdbc.JdbcStatement.execute(JdbcStatement.java:231)
+	at org.h2.server.web.WebApp.getResult(WebApp.java:1345)
+	at org.h2.server.web.WebApp.query(WebApp.java:1143)
+	at org.h2.server.web.WebApp$1.next(WebApp.java:1109)
+	at org.h2.server.web.WebApp$1.next(WebApp.java:1096)
+	at org.h2.server.web.WebThread.process(WebThread.java:190)
+	at org.h2.server.web.WebThread.run(WebThread.java:103)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-02-27 10:26:09.236988+05:00 jdbc[4]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Syntax error in SQL statement "([*]5, '2025-03-01', TRUE),\000d\000a(5, '2025-03-02', TRUE),\000d\000a(5, '2025-03-03', TRUE),\000d\000a(5, '2025-03-04', TRUE),\000d\000a(5, '2025-03-05', TRUE)"; expected "(, SELECT, TABLE, VALUES"; SQL statement:
+(5, '2025-03-01', TRUE),
+(5, '2025-03-02', TRUE),
+(5, '2025-03-03', TRUE),
+(5, '2025-03-04', TRUE),
+(5, '2025-03-05', TRUE) [42001-224]
+2026-02-27 10:47:34.377533+05:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Column "course_id" not found [42122-224]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:514)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	at org.h2.message.DbException.get(DbException.java:223)
+	at org.h2.message.DbException.get(DbException.java:199)
+	at org.h2.jdbc.JdbcResultSet.getColumnIndex(JdbcResultSet.java:3492)
+	at org.h2.jdbc.JdbcResultSet.getInt(JdbcResultSet.java:337)
+	at com.fabiha.sms.repository.db.CourseRepositoryImpl.mapRowToCourse(CourseRepositoryImpl.java:86)
+	at com.fabiha.sms.repository.db.CourseRepositoryImpl.findAll(CourseRepositoryImpl.java:51)
+	at com.fabiha.sms.service.CourseService.getAllCourses(CourseService.java:33)
+	at com.fabiha.sms.ui.ConsoleMenu.showCourseManagement(ConsoleMenu.java:234)
+	at com.fabiha.sms.ui.ConsoleMenu.showAdminMenu(ConsoleMenu.java:93)
+	at com.fabiha.sms.ui.ConsoleMenu.launchMenu(ConsoleMenu.java:60)
+	at com.fabiha.sms.ui.ConsoleMenu.start(ConsoleMenu.java:53)
+	at com.fabiha.sms.main.StudentManagementSystem.main(MainApp.java:64)
+2026-02-27 10:48:26.888938+05:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Column "course_id" not found [42122-224]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:514)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	at org.h2.message.DbException.get(DbException.java:223)
+	at org.h2.message.DbException.get(DbException.java:199)
+	at org.h2.jdbc.JdbcResultSet.getColumnIndex(JdbcResultSet.java:3492)
+	at org.h2.jdbc.JdbcResultSet.getInt(JdbcResultSet.java:337)
+	at com.fabiha.sms.repository.db.CourseRepositoryImpl.mapRowToCourse(CourseRepositoryImpl.java:86)
+	at com.fabiha.sms.repository.db.CourseRepositoryImpl.findAll(CourseRepositoryImpl.java:51)
+	at com.fabiha.sms.service.CourseService.addCourse(CourseService.java:17)
+	at com.fabiha.sms.ui.ConsoleMenu.addCourse(ConsoleMenu.java:273)
+	at com.fabiha.sms.ui.ConsoleMenu.showCourseManagement(ConsoleMenu.java:237)
+	at com.fabiha.sms.ui.ConsoleMenu.showAdminMenu(ConsoleMenu.java:93)
+	at com.fabiha.sms.ui.ConsoleMenu.launchMenu(ConsoleMenu.java:60)
+	at com.fabiha.sms.ui.ConsoleMenu.start(ConsoleMenu.java:53)
+	at com.fabiha.sms.main.StudentManagementSystem.main(MainApp.java:64)
+2026-02-27 10:48:26.892497+05:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Column "COURSE_ID" not found; SQL statement:
+INSERT INTO course (course_id, courseCode, courseTitle, creditHours) VALUES (?, ?, ?, ?) [42122-224]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:514)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	at org.h2.message.DbException.get(DbException.java:223)
+	at org.h2.message.DbException.get(DbException.java:199)
+	at org.h2.table.Table.getColumn(Table.java:759)
+	at org.h2.command.Parser.parseColumn(Parser.java:1190)
+	at org.h2.command.Parser.parseColumnList(Parser.java:1175)
+	at org.h2.command.Parser.parseInsert(Parser.java:1549)
+	at org.h2.command.Parser.parsePrepared(Parser.java:719)
+	at org.h2.command.Parser.parse(Parser.java:592)
+	at org.h2.command.Parser.parse(Parser.java:564)
+	at org.h2.command.Parser.prepareCommand(Parser.java:483)
+	at org.h2.engine.SessionLocal.prepareLocal(SessionLocal.java:639)
+	at org.h2.engine.SessionLocal.prepareCommand(SessionLocal.java:559)
+	at org.h2.jdbc.JdbcConnection.prepareCommand(JdbcConnection.java:1166)
+	at org.h2.jdbc.JdbcPreparedStatement.<init>(JdbcPreparedStatement.java:93)
+	at org.h2.jdbc.JdbcConnection.prepareStatement(JdbcConnection.java:316)
+	at com.fabiha.sms.repository.db.CourseRepositoryImpl.save(CourseRepositoryImpl.java:18)
+	at com.fabiha.sms.service.CourseService.addCourse(CourseService.java:24)
+	at com.fabiha.sms.ui.ConsoleMenu.addCourse(ConsoleMenu.java:273)
+	at com.fabiha.sms.ui.ConsoleMenu.showCourseManagement(ConsoleMenu.java:237)
+	at com.fabiha.sms.ui.ConsoleMenu.showAdminMenu(ConsoleMenu.java:93)
+	at com.fabiha.sms.ui.ConsoleMenu.launchMenu(ConsoleMenu.java:60)
+	at com.fabiha.sms.ui.ConsoleMenu.start(ConsoleMenu.java:53)
+	at com.fabiha.sms.main.StudentManagementSystem.main(MainApp.java:64)
+2026-02-27 10:48:51.146099+05:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Column "course_id" not found [42122-224]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:514)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	at org.h2.message.DbException.get(DbException.java:223)
+	at org.h2.message.DbException.get(DbException.java:199)
+	at org.h2.jdbc.JdbcResultSet.getColumnIndex(JdbcResultSet.java:3492)
+	at org.h2.jdbc.JdbcResultSet.getInt(JdbcResultSet.java:337)
+	at com.fabiha.sms.repository.db.CourseRepositoryImpl.mapRowToCourse(CourseRepositoryImpl.java:86)
+	at com.fabiha.sms.repository.db.CourseRepositoryImpl.findById(CourseRepositoryImpl.java:36)
+	at com.fabiha.sms.service.CourseService.getCourseById(CourseService.java:29)
+	at com.fabiha.sms.ui.ConsoleMenu.updateCourse(ConsoleMenu.java:282)
+	at com.fabiha.sms.ui.ConsoleMenu.showCourseManagement(ConsoleMenu.java:240)
+	at com.fabiha.sms.ui.ConsoleMenu.showAdminMenu(ConsoleMenu.java:93)
+	at com.fabiha.sms.ui.ConsoleMenu.launchMenu(ConsoleMenu.java:60)
+	at com.fabiha.sms.ui.ConsoleMenu.start(ConsoleMenu.java:53)
+	at com.fabiha.sms.main.StudentManagementSystem.main(MainApp.java:64)
+2026-02-27 10:49:03.930983+05:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Column "course_id" not found [42122-224]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:514)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	at org.h2.message.DbException.get(DbException.java:223)
+	at org.h2.message.DbException.get(DbException.java:199)
+	at org.h2.jdbc.JdbcResultSet.getColumnIndex(JdbcResultSet.java:3492)
+	at org.h2.jdbc.JdbcResultSet.getInt(JdbcResultSet.java:337)
+	at com.fabiha.sms.repository.db.CourseRepositoryImpl.mapRowToCourse(CourseRepositoryImpl.java:86)
+	at com.fabiha.sms.repository.db.CourseRepositoryImpl.findById(CourseRepositoryImpl.java:36)
+	at com.fabiha.sms.service.CourseService.updateCourse(CourseService.java:37)
+	at com.fabiha.sms.ui.ConsoleMenu.updateCourse(ConsoleMenu.java:295)
+	at com.fabiha.sms.ui.ConsoleMenu.showCourseManagement(ConsoleMenu.java:240)
+	at com.fabiha.sms.ui.ConsoleMenu.showAdminMenu(ConsoleMenu.java:93)
+	at com.fabiha.sms.ui.ConsoleMenu.launchMenu(ConsoleMenu.java:60)
+	at com.fabiha.sms.ui.ConsoleMenu.start(ConsoleMenu.java:53)
+	at com.fabiha.sms.main.StudentManagementSystem.main(MainApp.java:64)

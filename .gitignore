@@ -18,7 +18,6 @@ out/
 !**/src/test/**/out/
 .gradle/
 .idea/
-database/
 
 ### Eclipse ###
 .apt_generated
